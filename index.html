@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#f7f3ee">
+  <title>En overraskelse til deg ❤️</title>
+  <style>
+    :root { --bg:#f7f3ee; --ink:#332d29; --muted:#81766d; --accent:#a66f59; --card:#fffdfa; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100svh; display:grid; place-items:center; padding:24px;
+      background:var(--bg); color:var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { width:min(100%, 440px); text-align:center; }
+    .eyebrow { font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size:clamp(2rem, 8vw, 2.8rem); font-weight:500; margin:14px 0 10px; }
+    p { color:var(--muted); line-height:1.6; margin:0 0 24px; }
+    .panel { background:var(--card); border:1px solid #eee6dd; border-radius:22px; padding:32px 24px; box-shadow:0 12px 35px #4633260b; }
+    button {
+      appearance:none; border:0; cursor:pointer; font:inherit; transition:transform .15s ease, background .15s ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+    button:active { transform:scale(.98); }
+    .open {
+      width:100%; min-height:150px; border-radius:16px; background:#f2e8df; color:var(--ink);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    }
+    .gift { font-size:2.3rem; }
+    .open strong { font-family:Georgia,serif; font-size:1.8rem; font-weight:500; letter-spacing:.06em; }
+    .choices { display:grid; gap:11px; margin-top:26px; }
+    .choice {
+      width:100%; padding:17px 18px; border:1px solid #eee5dc; border-radius:13px;
+      background:#fff; color:var(--ink); font-size:1.04rem;
+    }
+    .choice:hover { background:#f8f1eb; border-color:#d9c5b6; }
+    .hidden { display:none; }
+    .result-heart { font-size:2.5rem; margin-bottom:10px; }
+    .again { margin-top:20px; background:transparent; color:var(--muted); text-decoration:underline; text-underline-offset:4px; padding:8px; }
+    footer { color:#a59a90; font-size:.75rem; margin-top:22px; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="start" class="panel">
+      <div class="eyebrow">En liten bursdagsgave</div>
+      <h1>En overraskelse til deg</h1>
+      <p>Jeg har noe til deg ❤️</p>
+      <button class="open" id="openButton" type="button">
+        <span class="gift" aria-hidden="true">🎁</span>
+        <strong>ÅPNE</strong>
+      </button>
+    </section>
+
+    <section id="menu" class="panel hidden">
+      <div class="eyebrow">Du bestemmer</div>
+      <h1>Hvor skal vi spise?</h1>
+      <p>Velg stedet for daten vår ❤️</p>
+      <div class="choices">
+        <button class="choice" type="button" data-choice="Attrå">Attrå</button>
+        <button class="choice" type="button" data-choice="Steak">Steak</button>
+        <button class="choice" type="button" data-choice="Pieno">Pieno</button>
+        <button class="choice" type="button" data-choice="Velge selv">Velge selv</button>
+      </div>
+    </section>
+
+    <section id="result" class="panel hidden" aria-live="polite">
+      <div class="result-heart" aria-hidden="true">❤️</div>
+      <div class="eyebrow">Det er en avtale!</div>
+      <h1 id="resultTitle">Da har vi en date!</h1>
+      <p id="resultText">Gleder meg til å dra med deg.</p>
+      <button class="again" id="againButton" type="button">Velg på nytt</button>
+    </section>
+    <footer>Laget med kjærlighet ❤️</footer>
+  </main>
+
+  <script>
+    const start = document.getElementById('start');
+    const menu = document.getElementById('menu');
+    const result = document.getElementById('result');
+
+    document.getElementById('openButton').addEventListener('click', () => {
+      start.classList.add('hidden');
+      menu.classList.remove('hidden');
+    });
+
+    document.querySelectorAll('[data-choice]').forEach(button => {
+      button.addEventListener('click', () => {
+        const choice = button.dataset.choice;
+        menu.classList.add('hidden');
+        result.classList.remove('hidden');
+        document.getElementById('resultTitle').textContent =
+          choice === 'Velge selv' ? 'Da finner vi et sted sammen!' : `${choice} it is!`;
+        document.getElementById('resultText').textContent =
+          choice === 'Velge selv'
+            ? 'Du får bestemme – jeg gleder meg til daten vår ❤️'
+            : 'Da er det bestemt. Gleder meg til å dra med deg ❤️';
+        launchConfetti();
+      });
+    });
+
+    document.getElementById('againButton').addEventListener('click', () => {
+      result.classList.add('hidden');
+      menu.classList.remove('hidden');
+    });
+
+    function launchConfetti() {
+      const colors = ['#c98f76', '#e8c9a8', '#a9b59a', '#e6b9bd', '#d8ad62'];
+      const pieces = 110;
+      for (let i = 0; i < pieces; i++) {
+        const piece = document.createElement('i');
+        const size = 6 + Math.random() * 7;
+        piece.style.cssText = `
+          position:fixed; z-index:10; top:-15px; left:${Math.random() * 100}vw;
+          width:${size}px; height:${size * 1.5}px; background:${colors[i % colors.length]};
+          opacity:.95; border-radius:${Math.random() > .5 ? '50%' : '2px'};
+          pointer-events:none; transform:rotate(${Math.random() * 360}deg);
+          animation:fall ${2.2 + Math.random() * 1.8}s linear forwards;
+        `;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4300);
+      }
+    }
+
+    const style = document.createElement('style');
+    style.textContent = '@keyframes fall { to { transform:translate3d(var(--drift, 30px), 105vh, 0) rotate(900deg); opacity:.15; } }';
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
